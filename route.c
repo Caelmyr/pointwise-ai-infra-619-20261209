@@ -6,7 +6,7 @@ Receipt allocate(Ledger *ledger, Arena *arena, Work *work, uint32_t id, uint32_t
     uint32_t start = reserve(arena, size, align, work);
     if (start == PLAN_ERROR) return (Receipt){ERROR, 0, 0};
     if (start == MISSING) {
-        ledger->handles[id] = (Lease){0, size, MISSING, true};
+        /* A spill has no local address and creates no local handle. */
         return (Receipt){SPILL, 0, 0};
     }
     register_backing(ledger, id, start, size);

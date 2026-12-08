@@ -33,13 +33,13 @@ Receipt close_lease(Ledger *ledger, Arena *arena, Work *work, uint32_t id) {
     Lease *lease = &ledger->handles[id];
     if (!lease->live || lease->group == MISSING) return (Receipt){INVALID, 0, 0};
     Backing *backing = &ledger->backing[lease->group];
-    if (lease->start == backing->start && lease->length == backing->length &&
-        !restore(arena, backing->start, backing->length, work)) {
-        return (Receipt){ERROR, 0, 0};
-    }
-    if (!--backing->count) {
+    /* Ending a name closes only this borrow; views pin the full extent. */
+    lease->live = false;
+    if (--backing->count == 0) {
+        if (!restore(arena, backing->start, backing->length, work)) {
+            return (Receipt){ERROR, 0, 0};
+        }
         ledger->available[ledger->available_count++] = lease->group;
     }
-    lease->live = false;
     return (Receipt){END, 0, 0};
 }

@@ -1,0 +1,40 @@
+plan 13
+place 1 0 6
+place 2 8 6
+place 3 14 6
+view 4 2 4
+view 5 3 2
+end 1
+end 4
+spill 6
+use 5 3 2
+end 5
+place 6 0 6
+place 7 20 3
+end 3
+invalid 7
+place 3 16 2
+invalid 10
+end 2
+invalid 2
+place 8 8 6
+plan 13
+place 1 0 8
+place 2 8 8
+place 3 16 8
+end 1
+end 3
+spill 4
+end 2
+place 4 0 12
+plan 13
+spill 4
+invalid 5
+invalid 4
+plan 13
+place 1 0 8
+spill 2
+invalid 2
+end 1
+place 2 0 1
+use 2 0 1
