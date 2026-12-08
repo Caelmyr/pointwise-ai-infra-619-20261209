@@ -1,0 +1,41 @@
+batches 4
+plan 13 24 19
+new 1 6 1
+new 2 6 8
+new 3 6 1
+view 4 1 2 4
+view 5 4 1 2
+end 1
+end 4
+new 6 6 1
+use 5
+end 5
+new 6 6 1
+new 7 3 4
+end 3
+new 7 3 4
+new 3 2 8
+view 10 7 2 2
+end 2
+use 2
+new 8 6 8
+plan 13 24 8
+new 1 8 1
+new 2 8 1
+new 3 8 1
+end 1
+end 3
+new 4 12 1
+end 2
+new 4 12 1
+plan 13 0 3
+new 4 1 1
+view 5 4 0 1
+use 4
+plan 13 8 6
+new 1 8 1
+new 2 1 1
+use 2
+end 1
+new 2 1 1
+use 2
